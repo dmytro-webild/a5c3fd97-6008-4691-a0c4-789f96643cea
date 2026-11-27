@@ -96,6 +96,14 @@ const ContactInlineField = ({
           </button>
         </BlurReveal>
         <p role="status" className="min-h-5 text-[length:var(--text-small)] text-accent">{status}</p>
+        {recipientEmail && (
+          <a
+            href={`mailto:${recipientEmail}`}
+            className="text-[length:var(--text-small)] text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
+          >
+            Sau trimite-ne un e-mail direct pe {recipientEmail}
+          </a>
+        )}
       </div>
     </section>
   );

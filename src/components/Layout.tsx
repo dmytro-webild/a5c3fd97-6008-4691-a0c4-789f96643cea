@@ -32,7 +32,7 @@ export default function Layout() {
           ]}
           primaryButton={{
             text: "Solicită ofertă",
-            href: "#contact"
+            href: "mailto:behmu2003@gmail.com"
           }}
         />
       </header>
@@ -90,8 +90,8 @@ export default function Layout() {
               title: "Contact",
               links: [
                 {
-                  text: "contact@eliteweb.ro",
-                  href: "mailto:contact@eliteweb.ro"
+                  text: "behmu2003@gmail.com",
+                  href: "mailto:behmu2003@gmail.com"
                 },
                 {
                   text: "Str. Nicolae Caramfil 74, București",
@@ -99,7 +99,7 @@ export default function Layout() {
                 },
                 {
                   text: "Solicită o ofertă",
-                  href: "#contact"
+                  href: "mailto:behmu2003@gmail.com"
                 }
               ]
             }

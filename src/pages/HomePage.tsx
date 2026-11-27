@@ -33,7 +33,7 @@ export default function HomePage() {
           ]}
           primaryButton={{
             text: "Solicită o ofertă",
-            href: "#contact"
+            href: "mailto:behmu2003@gmail.com"
           }}
           introDelay={1.4}
         />
@@ -116,7 +116,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Alege pachetul",
-                href: "#contact"
+                href: "mailto:behmu2003@gmail.com"
               }
             },
             {
@@ -132,7 +132,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Alege pachetul",
-                href: "#contact"
+                href: "mailto:behmu2003@gmail.com"
               }
             },
             {
@@ -148,7 +148,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Alege pachetul",
-                href: "#contact"
+                href: "mailto:behmu2003@gmail.com"
               }
             }
           ]}
