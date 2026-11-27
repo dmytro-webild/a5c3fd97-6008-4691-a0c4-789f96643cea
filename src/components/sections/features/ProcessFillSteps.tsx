@@ -6,8 +6,6 @@ import BlurReveal from "@/components/kit/BlurReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 type Step = { title: string; description?: string };
 
 type ProcessFillStepsProps = {
@@ -24,15 +22,11 @@ const StepItem = ({ item, index }: { item: Step; index: number }) => {
   const ref = useRef<HTMLLIElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.5"] });
   const fill = useTransform(scrollYProgress, (v) => (reduce ? 1 : Math.min(1, Math.max(0, v))));
-  const lit = useTransform(fill, [0, 1], [0.4, 1]);
 
   return (
     <li ref={ref} className="relative flex flex-col gap-4 pt-6">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-border" />
       <motion.div aria-hidden="true" style={{ scaleX: fill }} className="absolute inset-x-0 top-0 h-px origin-left bg-foreground will-change-transform" />
-      <motion.p aria-hidden="true" style={{ opacity: lit }} className="whitespace-nowrap font-mono text-[length:var(--text-label)] text-foreground">
-        {`[ ${pad(index + 1)} ]`}
-      </motion.p>
       <BlurReveal delay={(index % 4) * 0.1} className="flex flex-col gap-3">
         <h3 className="text-balance text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
         {item.description && <p className="max-w-[22.5rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>}

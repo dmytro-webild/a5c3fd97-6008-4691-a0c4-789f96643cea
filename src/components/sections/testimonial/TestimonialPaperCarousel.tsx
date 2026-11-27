@@ -10,8 +10,6 @@ import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 type Testimonial = { quote: string; name: string; role?: string; imageSrc?: string; imageAlt?: string };
 
 type TestimonialPaperCarouselProps = {
@@ -39,16 +37,12 @@ const TestimonialPaperCarousel = ({
   usePreloadImages(sectionRef, "150%");
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
-  const [current, setCurrent] = useState(0);
-  const [snaps, setSnaps] = useState(items.length);
   const progress = useMotionValue(0);
 
   const sync = useCallback(() => {
     if (!emblaApi) return;
     setCanPrev(emblaApi.canScrollPrev());
     setCanNext(emblaApi.canScrollNext());
-    setCurrent(emblaApi.selectedScrollSnap());
-    setSnaps(emblaApi.scrollSnapList().length);
   }, [emblaApi]);
 
   const track = useCallback(() => {
@@ -91,7 +85,6 @@ const TestimonialPaperCarousel = ({
                     items.length > 2 && "lg:basis-1/3",
                   )}
                 >
-                  <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)]">{`[ ${pad(index + 1)} ]`}</p>
                   <blockquote className="text-balance text-[length:var(--text-h3)] font-light leading-[1.3] [overflow-wrap:anywhere]">{`“${item.quote}”`}</blockquote>
                   <div className="mt-auto flex items-center gap-4 border-t border-border pt-4">
                     {item.imageSrc && (
@@ -109,7 +102,6 @@ const TestimonialPaperCarousel = ({
             </div>
           </div>
           <div className="flex items-center gap-6 border-t border-border pt-4">
-            <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)] tabular-nums">{`${pad(current + 1)} / ${pad(snaps)}`}</p>
             <div aria-hidden="true" className="relative h-px min-w-0 flex-1 bg-border">
               <motion.div style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-foreground will-change-transform" />
             </div>
