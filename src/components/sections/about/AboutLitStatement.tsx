@@ -8,8 +8,6 @@ import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 type Point = { title?: string; description: string };
 
 type AboutLitStatementProps = {
@@ -58,10 +56,7 @@ const AboutLitStatement = ({
           <div className="grid grid-cols-1 content-start gap-8 md:grid-cols-2 lg:gap-12">
             {items.map((item, index) => (
               <BlurReveal key={index} delay={Math.min(index, 3) * 0.1} className="flex max-w-[22.5rem] flex-col gap-3.5">
-                <div className="whitespace-nowrap font-mono text-[length:var(--text-label)] text-foreground">
-                  <div aria-hidden="true" className="inline">{`[ ${pad(index + 1)} ]${item.title ? " " : ""}`}</div>
-                  {item.title && <p className="inline">{item.title}</p>}
-                </div>
+                {item.title && <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] text-foreground">{item.title}</p>}
                 <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>
               </BlurReveal>
             ))}

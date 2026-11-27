@@ -4,8 +4,6 @@ import BlurReveal from "@/components/kit/BlurReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 type Tier = { title: string; price?: string; period?: string; description?: string; features?: string[]; button?: { text: string; href: string } };
 
 type PricingGlassTiersProps = {
@@ -54,7 +52,6 @@ const PricingGlassTiers = ({
           >
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="min-w-0 text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
-              <p className="shrink-0 whitespace-nowrap font-mono text-[length:var(--text-label)] text-muted-foreground">{`[ ${pad(index + 1)} ]`}</p>
             </div>
             {item.price && (
               <div className="flex flex-col gap-1.5 border-l border-muted-foreground pl-3.5">
