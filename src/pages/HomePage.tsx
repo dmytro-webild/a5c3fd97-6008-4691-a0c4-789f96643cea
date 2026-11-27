@@ -235,6 +235,7 @@ export default function HomePage() {
           buttonText="Trimite mesaj"
           successText="Îți mulțumim! Te vom contacta în cel mai scurt timp."
           errorText="Te rugăm să introduci o adresă de email validă."
+          recipientEmail="behmu2003@gmail.com"
         />
       </div>
     </>
