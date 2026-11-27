@@ -12,7 +12,7 @@ type HeroDriftProps = {
 };
 
 export default function HeroDrift({
-  title = "Web Design de Elită. Excelență Digitală Redefinită.",
+  title = "Design care impresionează. Performanță care contează.",
   description = "It follows your pointer, your scroll and your pause, and it moves in reply.",
   tags = ["Particle engine", "Scroll morphs", "Pointer field"],
   primaryButton = { text: "Start a project", href: "#contact" },
