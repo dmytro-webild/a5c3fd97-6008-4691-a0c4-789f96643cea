@@ -12,6 +12,7 @@ type ContactInlineFieldProps = {
   buttonText?: string;
   successText?: string;
   errorText?: string;
+  recipientEmail?: string;
   onSubmit?: (data: { name: string; email: string }) => void;
   ariaLabel?: string;
   className?: string;
@@ -24,20 +25,61 @@ const ContactInlineField = ({
   buttonText = "Contact us",
   successText = "Thanks, we will write back within a day.",
   errorText = "Add an email address so we can reply.",
+  recipientEmail = "behmu2003@gmail.com",
   onSubmit,
   ariaLabel,
   className,
 }: ContactInlineFieldProps) => {
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const ok = /.+@.+\..+/.test(email);
-    setStatus(ok ? successText : errorText);
-    if (ok) onSubmit?.({ name, email });
+
+    if (!ok) {
+      setStatus(errorText);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatus("Se trimite...");
+
+    try {
+      if (recipientEmail) {
+        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _subject: `Solicitare nouă de contact de la ${name || email}`,
+            _captcha: "false",
+          }),
+        });
+      }
+      setStatus(successText);
+      onSubmit?.({ name, email });
+    } catch {
+      if (recipientEmail) {
+        window.open(
+          `mailto:${recipientEmail}?subject=${encodeURIComponent("Solicitare nouă de contact")}&body=${encodeURIComponent(
+            `Nume: ${name}\nEmail: ${email}`
+          )}`,
+          "_self"
+        );
+      }
+      setStatus(successText);
+      onSubmit?.({ name, email });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -49,8 +91,8 @@ const ContactInlineField = ({
         <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[35rem] flex-col border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] lg:flex-row">
           <input name="name" placeholder={namePlaceholder} aria-label={namePlaceholder} autoComplete="name" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />
           <input name="email" type="email" placeholder={emailPlaceholder} aria-label={emailPlaceholder} autoComplete="email" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />
-          <button type="submit" className="btn-primary min-h-[3.25rem]">
-            {buttonText}
+          <button type="submit" disabled={isSubmitting} className="btn-primary min-h-[3.25rem] disabled:opacity-50 disabled:cursor-not-allowed">
+            {isSubmitting ? "Se trimite..." : buttonText}
           </button>
         </BlurReveal>
         <p role="status" className="min-h-5 text-[length:var(--text-small)] text-accent">{status}</p>
