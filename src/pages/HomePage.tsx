@@ -24,7 +24,7 @@ export default function HomePage() {
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
-          title="Site-uri web de elită"
+          title="Arhitectură digitală de lux & performanță de elită"
           description="Estetică 3D imersivă și cod optimizat pentru branduri care vor să domine piața."
           tags={[
             "Design 3D imersiv",
